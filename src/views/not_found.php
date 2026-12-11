@@ -1,0 +1,1 @@
+<section class="empty-state large"><span>404</span><h1>Page not found</h1><p>The page you requested does not exist or is no longer available.</p><a class="button" href="/dashboard">Return to dashboard</a></section>

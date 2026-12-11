@@ -1,0 +1,5 @@
+<div class="page-heading"><div><span class="eyebrow">Help us improve</span><h1>Feedback</h1><p>Tell us what works and what we can improve.</p></div></div>
+<div class="feedback-grid">
+    <section class="panel"><h2>Share your thoughts</h2><p class="muted">Your feedback goes directly to the GymFit team.</p><form method="post" action="/feedback" class="form-stack"><?= form_token() ?><label>Your message<textarea name="message" rows="7" required placeholder="What would you like us to improve?"></textarea></label><button class="button" type="submit">Submit feedback</button></form></section>
+    <section class="panel"><h2>Previous messages</h2><?php foreach ($messages as $message): ?><article class="feedback-item"><div><strong><?= e($message['status']) ?></strong><small><?= e(date('M j, Y', strtotime($message['created_at']))) ?></small></div><p><?= e($message['message']) ?></p></article><?php endforeach; ?><?php if (!$messages): ?><div class="empty-state"><span>✉</span><p>No feedback submitted yet.</p></div><?php endif; ?></section>
+</div>
