@@ -65,7 +65,7 @@ function coach_api(): never
             'method' => 'POST',
             'header' => "Content-Type: application/json\r\nx-goog-api-key: " . $apiKey . "\r\n",
             'content' => json_encode($requestBody, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE),
-            'timeout' => 30,
+            'timeout' => 60,
             'ignore_errors' => true,
         ],
     ]);
@@ -80,7 +80,7 @@ function coach_api(): never
 
     if ($response === false) {
         error_log('Gemini coach request failed: ' . (error_get_last()['message'] ?? 'network error'));
-        coach_json(502, ['error' => 'Gemini could not be reached. Please try again shortly.']);
+        coach_json(502, ['error' => 'Gemini could not be reached or took too long to respond. Please try again.']);
     }
     if ($status === 429) {
         coach_json(429, ['error' => 'The Gemini free-tier limit has been reached. Please wait a while and try again.']);
