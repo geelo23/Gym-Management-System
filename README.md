@@ -33,14 +33,14 @@ Open `http://127.0.0.1:8000`. The SQLite database and representative content are
 - Exercise and daily workout completion tracking with sets, reps, and weights
 - Workout history, weekly progress, and admin reports
 - User management, feedback management, and system settings
-- Member AI fitness coach for workout and nutrition questions
+- Member FAQ coach for common workout and nutrition questions
 - Responsive desktop, tablet, and mobile interface
 
 The database file is stored at `storage/gymfit.sqlite`. Uploaded media is stored in `public/uploads`.
 
-## AI fitness coach
+## Fitness coach
 
-The coach uses OpenAI's Chat Completions API. Set `OPENAI_API_KEY` in the hosting provider's environment settings to enable responses. Optionally set `OPENAI_MODEL` (defaults to `gpt-4o-mini`). Chat text is sent to OpenAI; GymFit profile and workout-history data are not included. Do not enter sensitive personal information.
+The built-in coach answers common questions about beginner workouts, workout splits, protein-rich foods, balanced meals, and recovery. It uses simple local FAQ matching, makes no external API calls, and does not provide general-purpose AI responses.
 
 ## Deploy to Render
 

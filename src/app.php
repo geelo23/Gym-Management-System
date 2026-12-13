@@ -80,8 +80,7 @@ function route(string $method, string $path): void
     if ($method === 'GET' && $path === '/coach') {
         require_user();
         render('coach', [
-            'title' => 'AI Fitness Coach',
-            'configured' => trim((string) getenv('OPENAI_API_KEY')) !== '',
+            'title' => 'Fitness Coach',
         ]);
         return;
     }
