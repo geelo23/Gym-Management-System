@@ -90,7 +90,25 @@ function coach_api(): never
         coach_json(503, ['error' => 'The AI coach could not authenticate with Gemini. The site owner should check the GEMINI_API_KEY in Render.']);
     }
     if ($status < 200 || $status >= 300) {
-        error_log('Gemini coach returned HTTP ' . $status);
+        $providerError = json_decode($response, true);
+        $providerError = is_array($providerError) && is_array($providerError['error'] ?? null)
+            ? $providerError['error']
+            : [];
+        $providerStatus = is_string($providerError['status'] ?? null)
+            ? preg_replace('/[^A-Z0-9_]/i', '', $providerError['status'])
+            : '';
+        $providerMessage = is_string($providerError['message'] ?? null)
+            ? str_replace($apiKey, '[redacted]', $providerError['message'])
+            : '';
+        $providerMessage = substr(trim((string) preg_replace('/[\r\n\t]+/', ' ', $providerMessage)), 0, 240);
+        error_log(
+            'Gemini coach returned HTTP ' . $status
+            . ($providerStatus !== '' ? ' (' . $providerStatus . ')' : '')
+            . ($providerMessage !== '' ? ': ' . $providerMessage : '')
+        );
+        if ($status === 503) {
+            coach_json(503, ['error' => 'Gemini is temporarily unavailable. Please wait a moment and try again.']);
+        }
         coach_json(502, ['error' => 'Gemini could not answer right now. Please try again shortly.']);
     }
 
