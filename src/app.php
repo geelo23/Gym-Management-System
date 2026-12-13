@@ -81,6 +81,7 @@ function route(string $method, string $path): void
         require_user();
         render('coach', [
             'title' => 'Fitness Coach',
+            'configured' => trim((string) getenv('GEMINI_API_KEY')) !== '',
         ]);
         return;
     }

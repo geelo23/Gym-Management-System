@@ -33,14 +33,14 @@ Open `http://127.0.0.1:8000`. The SQLite database and representative content are
 - Exercise and daily workout completion tracking with sets, reps, and weights
 - Workout history, weekly progress, and admin reports
 - User management, feedback management, and system settings
-- Member FAQ coach for common workout and nutrition questions
+- Member Gemini AI coach for fitness and general questions
 - Responsive desktop, tablet, and mobile interface
 
 The database file is stored at `storage/gymfit.sqlite`. Uploaded media is stored in `public/uploads`.
 
-## Fitness coach
+## Gemini AI fitness coach
 
-The built-in coach answers common questions about beginner workouts, workout splits, protein-rich foods, balanced meals, and recovery. It uses simple local FAQ matching, makes no external API calls, and does not provide general-purpose AI responses.
+The coach uses Google's Gemini Developer API with the `gemini-4-hydrogen` model. Set `GEMINI_API_KEY` in the hosting provider's environment settings to enable responses; never put the key in source code or send it in chat. The service sends the current conversation to Google for replies, but opts out of storing interactions through the API. Google may use free-tier content to improve its products, so members should not enter sensitive personal information. Free usage has rate limits and availability can change; responses are general information, not medical advice.
 
 ## Deploy to Render
 
