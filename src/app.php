@@ -77,6 +77,16 @@ function route(string $method, string $path): void
         session_destroy();
         redirect('/login');
     }
+    if ($method === 'GET' && $path === '/coach') {
+        require_user();
+        render('coach', ['title' => 'AI Fitness Coach']);
+        return;
+    }
+    if ($method === 'POST' && $path === '/api/coach') {
+        require_user();
+        coach_api();
+        return;
+    }
 
     if ($path === '/dashboard') {
         $account = require_user();

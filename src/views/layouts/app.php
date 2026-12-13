@@ -13,6 +13,7 @@
             <nav>
                 <a class="<?= is_active('/dashboard') ?>" href="/dashboard"><span>⌂</span>Dashboard</a>
                 <a class="<?= is_active('/splits') ?>" href="/splits"><span>◆</span>Workout Splits</a>
+                <a class="<?= is_active('/coach') ?>" href="/coach"><span>✦</span>AI Fitness Coach</a>
                 <a class="<?= is_active('/tracker') ?>" href="/tracker"><span>✓</span>Tracker</a>
                 <a class="<?= is_active('/history') ?>" href="/history"><span>◷</span>History</a>
                 <a class="<?= is_active('/profile') ?>" href="/profile"><span>◉</span>Profile</a>
@@ -41,6 +42,7 @@
         </main>
     </div>
     <script src="/assets/app.js"></script>
+    <?php if (($_SERVER['PATH_INFO'] ?? '/') === '/coach'): ?><script src="/assets/coach.js"></script><?php endif; ?>
 </body>
 </html>
 
