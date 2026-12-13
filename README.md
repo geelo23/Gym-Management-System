@@ -40,7 +40,7 @@ The database file is stored at `storage/gymfit.sqlite`. Uploaded media is stored
 
 ## Gemini AI fitness coach
 
-The coach uses Google's Gemini Developer API with the `gemini-4-hydrogen` model. Set `GEMINI_API_KEY` in the hosting provider's environment settings to enable responses; never put the key in source code or send it in chat. The service sends the current conversation to Google for replies, but opts out of storing interactions through the API. Google may use free-tier content to improve its products, so members should not enter sensitive personal information. Free usage has rate limits and availability can change; responses are general information, not medical advice.
+The coach uses Google's Gemini Developer API with the stable `gemini-3.5-flash-lite` model, which is available on the free tier. Set `GEMINI_API_KEY` in the hosting provider's environment settings to enable responses; never put the key in source code or send it in chat. The service sends the current conversation to Google for replies, but opts out of storing interactions through the API. Google may use free-tier content to improve its products, so members should not enter sensitive personal information. Free usage has rate limits and availability can change; responses are general information, not medical advice.
 
 ## Deploy to Render
 
