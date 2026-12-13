@@ -27,6 +27,11 @@ function db(): PDO
     if ((int) $pdo->query("SELECT COUNT(*) FROM sqlite_master WHERE type = 'table' AND name = 'users'")->fetchColumn() === 0) {
         $pdo->exec((string) file_get_contents(BASE_PATH . '/src/schema.sql'));
         require BASE_PATH . '/src/seed.php';
+    } else {
+        $version = (int) $pdo->query("SELECT COALESCE((SELECT CAST(value AS INTEGER) FROM settings WHERE key = 'workout_catalog_version'), 0)")->fetchColumn();
+        if ($version < 2) {
+            require BASE_PATH . '/src/seed.php';
+        }
     }
 
     return $pdo;
