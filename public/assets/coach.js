@@ -2,12 +2,29 @@
     const root = document.querySelector('[data-coach]');
     if (!root) return;
 
+    const launcher = root.querySelector('[data-coach-toggle]');
+    const closeButton = root.querySelector('[data-coach-close]');
+    const panel = root.querySelector('[data-coach-window]');
     const form = root.querySelector('[data-chat-form]');
     const input = root.querySelector('#coach-question');
     const messagesEl = root.querySelector('[data-messages]');
     const errorEl = root.querySelector('[data-error]');
     const sendButton = root.querySelector('[data-send]');
     const messages = [];
+
+    function setOpen(open) {
+        panel.hidden = !open;
+        launcher.setAttribute('aria-expanded', String(open));
+        launcher.setAttribute('aria-label', open ? 'Close Fitness Coach' : 'Open Fitness Coach');
+        if (open) input.focus();
+        else launcher.focus();
+    }
+
+    launcher.addEventListener('click', () => setOpen(panel.hidden));
+    closeButton.addEventListener('click', () => setOpen(false));
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !panel.hidden) setOpen(false);
+    });
 
     function addMessage(role, content) {
         const article = document.createElement('article');
