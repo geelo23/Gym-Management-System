@@ -13,7 +13,10 @@ $coachConfigured = trim((string) getenv('GEMINI_API_KEY')) !== '';
                 <button class="coach-window-close" type="button" data-coach-close aria-label="Close Fitness Coach">×</button>
             </header>
             <?php if (!$coachConfigured): ?><div class="alert error">Gemini is not connected yet. The site owner must add <code>GEMINI_API_KEY</code> to the Render service environment settings.</div><?php endif; ?>
-            <div class="coach-notice"><strong>Powered by Gemini</strong><span>Your question and recent chat are sent to Google to generate a reply. On the free tier, Google may use content to improve its products. Do not include sensitive personal information. Replies are general information, not medical advice.</span></div>
+            <details class="coach-privacy">
+                <summary>Privacy and safety details</summary>
+                <p>Your question and recent chat are sent to Google to generate a reply. On the free tier, Google may use content to improve its products. Do not include sensitive personal information. Replies are general information, not medical advice.</p>
+            </details>
             <div class="coach-messages" data-messages aria-live="polite">
                 <article class="chat-message assistant"><span class="chat-avatar">G</span><div><b>GymFit Coach</b><p>Hi! Ask me about workouts, food, recovery, or any other general question. I’ll do my best to help.</p></div></article>
             </div>
