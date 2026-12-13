@@ -2,6 +2,7 @@
     <div><span class="eyebrow">Your training companion</span><h1>AI Fitness Coach</h1><p>Ask about workouts, exercise technique, recovery, or protein-rich foods.</p></div>
 </div>
 <section class="coach-panel" data-coach data-token="<?= e(csrf_token()) ?>">
+    <?php if (!$configured): ?><div class="alert error">AI replies need an API key. In Render, open this service's Environment settings and add <code>OPENAI_API_KEY</code>. Keep the key private; never paste it into chat.</div><?php endif; ?>
     <div class="coach-notice"><strong>Privacy note</strong><span>Your chat messages are sent to OpenAI to generate replies. Your GymFit profile and workout history are not shared. Avoid entering sensitive personal information.</span></div>
     <div class="coach-messages" data-messages aria-live="polite">
         <article class="chat-message assistant"><span class="chat-avatar">G</span><div><b>GymFit Coach</b><p>Hi! I can help you choose a workout, explain an exercise, plan recovery, or compare protein in common foods. What would you like to know?</p></div></article>
